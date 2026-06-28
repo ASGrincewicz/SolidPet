@@ -9,5 +9,12 @@ public static class PetData
     public static string[] PetName = new string[MaxPets];
     public static int[] PetAge = new int[MaxPets];
     
+    //timestamps
+    public static DateTime[] CheckInTime = new DateTime[MaxPets];
+    public static DateTime[] CheckOutTime = new DateTime[MaxPets];
+    
+    public static bool[] IsCheckedIn = new bool[MaxPets];
+    
+    
     public static int PetCount = 0;
 }
