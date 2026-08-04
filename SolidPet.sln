@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PetBagDoD", "PetBagDoD\PetBagDoD.csproj", "{6CEF19EF-5814-4616-A70A-045DCCCDACAC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6CEF19EF-5814-4616-A70A-045DCCCDACAC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CEF19EF-5814-4616-A70A-045DCCCDACAC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6CEF19EF-5814-4616-A70A-045DCCCDACAC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6CEF19EF-5814-4616-A70A-045DCCCDACAC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
