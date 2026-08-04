@@ -19,6 +19,9 @@ public static class Program
                     RunCheckOut();
                     break;
                 case "3":
+                    ReportSystem.ListPetsCheckedIn();
+                    break;
+                case "4":
                     ShowMenu();
                     break;
                 
@@ -37,7 +40,8 @@ public static class Program
         Console.WriteLine("----------");
         Console.WriteLine("1. Check In a Pet");
         Console.WriteLine("2. Check Out a Pet");
-        Console.WriteLine("3. Show Menu");
+        Console.WriteLine("3. List Pets Checked In");
+        Console.WriteLine("4. Show Menu");
         Console.WriteLine("0. Exit");
         Console.WriteLine();
         Console.Write("Select an option: ");
