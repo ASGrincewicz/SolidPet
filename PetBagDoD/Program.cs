@@ -1,52 +1,61 @@
-﻿using System;
-using PetBagDoD;
+﻿using PetBagDoD;
 
-public class Program
+public static class Program
 {
     public static void Main()
+    {
+        ShowMenu();
+        string? input = Console.ReadLine();
+
+        while(input != "0")
+        {
+            switch (input)
+            {
+                case "1":
+                    RunCheckIn();
+                    break;
+
+                case "2":
+                    RunCheckOut();
+                    break;
+                case "3":
+                    ShowMenu();
+                    break;
+                
+                default:
+                    Console.WriteLine("Invalid option.");
+                    break;
+            }
+            input = Console.ReadLine();
+        }
+        Console.WriteLine("Goodbye.");
+    }
+
+    private static void ShowMenu()
     {
         Console.WriteLine("Pet System");
         Console.WriteLine("----------");
         Console.WriteLine("1. Check In a Pet");
         Console.WriteLine("2. Check Out a Pet");
+        Console.WriteLine("3. Show Menu");
         Console.WriteLine("0. Exit");
         Console.WriteLine();
         Console.Write("Select an option: ");
-
-        string input = Console.ReadLine();
-
-        switch (input)
-        {
-            case "1":
-                RunCheckIn();
-                break;
-
-            case "2":
-                RunCheckOut();
-                break;
-
-            case "0":
-                Console.WriteLine("Goodbye.");
-                return;
-
-            default:
-                Console.WriteLine("Invalid option.");
-                break;
-        }
     }
 
     private static void RunCheckIn()
     {
-        Console.WriteLine("Enter pet type (0 = Dog, 1 = Cat):");
-        byte type = byte.Parse(Console.ReadLine());
+        ListPetTypes();
+        Console.WriteLine("Enter pet type:");
+        byte type = byte.Parse(Console.ReadLine() ?? "");
 
         Console.WriteLine("Enter pet name:");
-        string name = Console.ReadLine();
+        string? name = Console.ReadLine();
 
         Console.WriteLine("Enter pet age:");
-        int age = int.Parse(Console.ReadLine());
+        int age = int.Parse(Console.ReadLine() ?? "");
 
-        CheckInSystem.CheckIn(type, name, age);
+        if (name != null) CheckInSystem.CheckIn((PetType)type, name, age);
 
         Console.WriteLine("Pet checked in successfully.");
     }
@@ -54,8 +63,16 @@ public class Program
     private static void RunCheckOut()
     {
         Console.WriteLine("Enter pet ID to check out:");
-        int id = int.Parse(Console.ReadLine());
+        int id = int.Parse(Console.ReadLine() ?? "");
 
         CheckoutSystem.Checkout(id);
+    }
+
+    private static void ListPetTypes()
+    {
+        for(int i =0; i < Enum.GetNames<PetType>().Length; i++)
+        {
+            Console.WriteLine($"{i} = {Enum.GetName(typeof(PetType), i)}");
+        }
     }
 }
