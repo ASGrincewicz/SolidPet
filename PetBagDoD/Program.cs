@@ -24,6 +24,9 @@ public static class Program
                 case "4":
                     ShowMenu();
                     break;
+                case "5":
+                    SIMDpractice.PracticeSIMD();
+                    break;
                 
                 default:
                     Console.WriteLine("Invalid option.");
